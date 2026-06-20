@@ -1,0 +1,51 @@
+package com.warehouse.warehousemanagement.controller;
+
+import com.warehouse.warehousemanagement.entity.Supplier;
+import com.warehouse.warehousemanagement.service.SupplierService;
+import com.warehouse.warehousemanagement.service.impl.SupplierServiceImpl;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/supplier")
+@RequiredArgsConstructor
+public class SupplierController {
+
+    private final SupplierServiceImpl supplierService;
+
+    @PostMapping
+    public ResponseEntity<Supplier> createSupplier(@RequestBody  Supplier newSupplier) {
+        Supplier newCreatedSuppler = supplierService.createSupplier(newSupplier);
+        return ResponseEntity.status(HttpStatus.CREATED).body(newCreatedSuppler);
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<Supplier> getSupplierById(@PathVariable Long id) {
+        Supplier getSupplier = supplierService.getSupplierById(id);
+        return ResponseEntity.ok(getSupplier);
+    }
+
+//    For put we need to send all the details even there is no change, FOr patch we can send only the updated details
+    @PutMapping("/{id}")
+    public ResponseEntity<Supplier>updateSupplier(@PathVariable Long id, @RequestBody Supplier updateSupplerData) {
+        Supplier udpatedSupplier = supplierService.updateSupplier(id,updateSupplerData);
+        return  ResponseEntity.ok(udpatedSupplier);
+    }
+
+    @GetMapping
+    public ResponseEntity<List<Supplier>>getAllSupplier() {
+        List<Supplier> allSuppliers = supplierService.getSupplier();
+        return ResponseEntity.ok(allSuppliers);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteSupplier(@PathVariable Long id) {
+        supplierService. deleteSupplier(id);
+        return ResponseEntity.noContent().build();
+    }
+
+}

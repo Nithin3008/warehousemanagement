@@ -1,0 +1,62 @@
+package com.warehouse.warehousemanagement.controller;
+
+import com.warehouse.warehousemanagement.entity.Stock;
+import com.warehouse.warehousemanagement.service.impl.StockServiceImpl;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/stocks")
+@RequiredArgsConstructor
+public class StockController {
+    private final StockServiceImpl stockService;
+
+    @GetMapping
+    public ResponseEntity<List<Stock>>getAllStock(){
+        List<Stock> stocks=stockService.getAllStocks();
+        return ResponseEntity.ok(stocks);
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<Stock>getStockById(@PathVariable Long id){
+        Stock getStock=stockService.getStockById(id);
+        return ResponseEntity.ok(getStock);
+    }
+
+    @GetMapping("/product/{productId}")
+    public ResponseEntity<List<Stock>>getStockByProductId(@PathVariable Long producId){
+        List<Stock>productStocks= stockService.getStockByProductId(producId);
+        return ResponseEntity.ok(productStocks);
+    }
+
+    @GetMapping("/warehouse/{warehouseId}")
+    public ResponseEntity<List<Stock>> getStockWarehouseId(@PathVariable Long warehouseId){
+        List<Stock>warehouseStocks= stockService.getStockByProductId(warehouseId);
+        return ResponseEntity.ok(warehouseStocks);
+    }
+
+    @PostMapping
+    public ResponseEntity<Stock> createStock(@RequestBody Stock newStock) {
+        Stock createdStock = stockService.createNewStock(newStock);
+        return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(createdStock);
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<Stock>updateExistingStock(@PathVariable Long id, @RequestBody Stock updateStock){
+        Stock updatedStock = stockService.updateStock(id,updateStock);
+        return ResponseEntity.ok(updatedStock);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void>deleteStock(@PathVariable Long id){
+        stockService.deleteStock(id);
+        return ResponseEntity.noContent().build();
+    }
+
+}

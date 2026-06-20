@@ -1,0 +1,44 @@
+# Maven build outputs
+target/
+*.class
+
+# Log files
+*.log
+
+# Project/IDE files
+.idea/
+*.iws
+*.iml
+*.ipr
+.vscode/
+.settings/
+.project
+.classpath
+.factorypath
+.apt_generated
+.springBeans
+.sts4-cache
+
+# NetBeans files
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+
+# Local/Environment properties (contains secrets/passwords)
+*local.properties
+*local.yml
+application-*.properties
+application-*.yml
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary files
+*.tmp
+*.bak
+*.swp

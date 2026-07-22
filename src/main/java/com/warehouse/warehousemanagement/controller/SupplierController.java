@@ -1,8 +1,11 @@
 package com.warehouse.warehousemanagement.controller;
 
+import com.warehouse.warehousemanagement.dto.SupplierRequest;
+import com.warehouse.warehousemanagement.dto.SupplierResponse;
 import com.warehouse.warehousemanagement.entity.Supplier;
 import com.warehouse.warehousemanagement.service.SupplierService;
 import com.warehouse.warehousemanagement.service.impl.SupplierServiceImpl;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -18,27 +21,27 @@ public class SupplierController {
     private final SupplierServiceImpl supplierService;
 
     @PostMapping
-    public ResponseEntity<Supplier> createSupplier(@RequestBody  Supplier newSupplier) {
-        Supplier newCreatedSuppler = supplierService.createSupplier(newSupplier);
+    public ResponseEntity<SupplierResponse> createSupplier(@Valid  @RequestBody SupplierRequest newSupplier) {
+        SupplierResponse newCreatedSuppler = supplierService.createSupplier(newSupplier);
         return ResponseEntity.status(HttpStatus.CREATED).body(newCreatedSuppler);
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Supplier> getSupplierById(@PathVariable Long id) {
-        Supplier getSupplier = supplierService.getSupplierById(id);
+    public ResponseEntity<SupplierResponse> getSupplierById(@PathVariable Long id) {
+        SupplierResponse getSupplier = supplierService.getSupplierById(id);
         return ResponseEntity.ok(getSupplier);
     }
 
-//    For put we need to send all the details even there is no change, FOr patch we can send only the updated details
+//    For put we need to send all the details even there is no change, For patch we can send only the updated details
     @PutMapping("/{id}")
-    public ResponseEntity<Supplier>updateSupplier(@PathVariable Long id, @RequestBody Supplier updateSupplerData) {
-        Supplier udpatedSupplier = supplierService.updateSupplier(id,updateSupplerData);
-        return  ResponseEntity.ok(udpatedSupplier);
+    public ResponseEntity<SupplierResponse>updateSupplier(@PathVariable Long id, @Valid @RequestBody SupplierRequest updateSupplerData) {
+        SupplierResponse updateSupplier = supplierService.updateSupplier(id,updateSupplerData);
+        return  ResponseEntity.ok(updateSupplier);
     }
 
     @GetMapping
-    public ResponseEntity<List<Supplier>>getAllSupplier() {
-        List<Supplier> allSuppliers = supplierService.getSupplier();
+    public ResponseEntity<List<SupplierResponse>>getAllSupplier() {
+        List<SupplierResponse> allSuppliers = supplierService.getSupplier();
         return ResponseEntity.ok(allSuppliers);
     }
 

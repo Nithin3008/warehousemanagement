@@ -1,17 +1,18 @@
 package com.warehouse.warehousemanagement.service;
 
-import com.warehouse.warehousemanagement.entity.Warehouse;
+import com.warehouse.warehousemanagement.dto.WarehouseRequest;
+import com.warehouse.warehousemanagement.dto.WarehouseResponse;
 
 import java.util.List;
 
 public interface WarehouseService {
-    Warehouse createWarehouse(Warehouse newWarehouse);
+    WarehouseResponse createWarehouse(WarehouseRequest newWarehouse);
 
-    Warehouse getWarehouseById(Long id);
+    WarehouseResponse getWarehouseById(Long id);
 
-    List<Warehouse>getWarehouses();
+    List<WarehouseResponse>getWarehouses();
 
-    Warehouse updateWarehouse(Long id, Warehouse updateDataWarehouse);
+    WarehouseResponse updateWarehouse(Long id, WarehouseRequest updateDataWarehouse);
 
     void deleteWarehouse(Long id);
 }

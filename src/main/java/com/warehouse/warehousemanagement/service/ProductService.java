@@ -1,20 +1,21 @@
 package com.warehouse.warehousemanagement.service;
 
 
-import com.warehouse.warehousemanagement.entity.Product;
+import com.warehouse.warehousemanagement.dto.ProductRequest;
+import com.warehouse.warehousemanagement.dto.ProductResponse;
 
 import java.util.List;
 
 public interface ProductService {
-    List<Product> getAllProducts();
+    List<ProductResponse> getAllProducts();
 
-    Product getProductById(Long Id);
+    ProductResponse getProductById(Long Id);
 
-    Product createProduct(Product newProduct);
+    ProductResponse createProduct(ProductRequest newProduct);
 
-    List<Product>getProductByCategory(Long categoryId);
+    List<ProductResponse>getProductByCategory(Long categoryId);
 
-    Product updateProduct(Long id, Product updateProductData);
+    ProductResponse updateProduct(Long id, ProductRequest updateProductData);
 
     void deleteProduct(Long id);
 }

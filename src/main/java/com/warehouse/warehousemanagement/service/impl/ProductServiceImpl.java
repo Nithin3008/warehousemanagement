@@ -1,5 +1,8 @@
 package com.warehouse.warehousemanagement.service.impl;
 
+import com.warehouse.warehousemanagement.dto.ProductMapper;
+import com.warehouse.warehousemanagement.dto.ProductRequest;
+import com.warehouse.warehousemanagement.dto.ProductResponse;
 import com.warehouse.warehousemanagement.entity.Category;
 import com.warehouse.warehousemanagement.entity.Product;
 import com.warehouse.warehousemanagement.entity.Supplier;
@@ -21,46 +24,55 @@ public class ProductServiceImpl implements ProductService {
     private final ProductRepo productRepo;
     private final CategoryRepo categoryRepo;
     private final SupplierRepo supplierRepo;
+    private final ProductMapper productMapper;
 
     @Override
-    public List<Product> getAllProducts() {
-        return productRepo.findAll();
+    public List<ProductResponse> getAllProducts() {
+        return productMapper.toResponseList(productRepo.findAll());
     }
 
     @Override
-    public Product getProductById(Long id) {
-        return productRepo.findById(id).orElseThrow(()->new ResourceNotFoundException("Product not found"));
+    public ProductResponse getProductById(Long id) {
+        return productMapper.toResponse(productRepo.findById(id).orElseThrow(()->new ResourceNotFoundException("Product not found")));
     }
 
     @Override
-    public Product createProduct(Product newProduct) {
+    public ProductResponse createProduct( ProductRequest newProduct) {
         if(productRepo.existsBySku(newProduct.getSku()))
             throw new DuplicateResourceException("Sku exists");
-        Category category = categoryRepo.findById(newProduct.getCategory().getId()).orElseThrow(()->new ResourceNotFoundException("Category Does not exist"));
-        Supplier supplier =supplierRepo.findById(newProduct.getSuppliers().getId()).orElseThrow(()->new ResourceNotFoundException("Supplier Does not exist"));
-        newProduct.setCategory(category);
-        newProduct.setSuppliers(supplier);
-        return productRepo.save(newProduct);
+        Category category = categoryRepo.findById(newProduct.getCategoryId()).orElseThrow(()->new ResourceNotFoundException("Category Does not exist"));
+        Supplier supplier =supplierRepo.findById(newProduct.getSupplierId()).orElseThrow(()->new ResourceNotFoundException("Supplier Does not exist"));
+        Product newProductCreated = Product.builder()
+                .name(newProduct.getName())
+                .sku(newProduct.getSku())
+                .description(newProduct.getDescription())
+                .price(newProduct.getPrice())
+                .quantity(newProduct.getQuantity())
+                .minimumStockThreshold(newProduct.getMinimumStockThreshold())
+                .category(category)
+                .suppliers(supplier)
+                .build();
+        return productMapper.toResponse( productRepo.save(newProductCreated));
     }
 
     @Override
-    public List<Product> getProductByCategory(Long categoryId) {
+    public List<ProductResponse> getProductByCategory(Long categoryId) {
         categoryRepo.findById(categoryId).orElseThrow(()->new ResourceNotFoundException("Category not found"));
-        return productRepo.findByCategoryId(categoryId);
+        return productMapper.toResponseList( productRepo.findByCategoryId(categoryId));
     }
 
     @Override
-    public Product updateProduct(Long id, Product updateProductData) {
+    public ProductResponse updateProduct(Long id,  ProductRequest updateProductData) {
         Product getProduct =productRepo.findById(id).orElseThrow(()->new ResourceNotFoundException("Product not found"));
-        categoryRepo.findById(updateProductData.getCategory().getId()).orElseThrow(()->new ResourceNotFoundException("Category Does not exist"));
-        supplierRepo.findById(updateProductData.getSuppliers().getId()).orElseThrow(()->new ResourceNotFoundException("Supplier Does not exist"));
+        Category getCategory = categoryRepo.findById(updateProductData.getCategoryId()).orElseThrow(()->new ResourceNotFoundException("Category Does not exist"));
+        Supplier getSupplier = supplierRepo.findById(updateProductData.getSupplierId()).orElseThrow(()->new ResourceNotFoundException("Supplier Does not exist"));
         getProduct.setName(updateProductData.getName());
-        getProduct.setCategory(updateProductData.getCategory());
-        getProduct.setSuppliers(updateProductData.getSuppliers());
+        getProduct.setCategory(getCategory);
+        getProduct.setSuppliers(getSupplier);
         getProduct.setSku(updateProductData.getSku());
         getProduct.setDescription(updateProductData.getDescription());
         getProduct.setPrice(updateProductData.getPrice());
-        return productRepo.save(getProduct);
+        return productMapper.toResponse(productRepo.save(getProduct));
     }
 
     @Override

@@ -22,7 +22,7 @@ public class StockTransaction {
     private Long id;
 
     @Column(nullable = false)
-    private int quantity;
+    private Integer quantity;
 
     private String note;
 

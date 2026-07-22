@@ -1,18 +1,19 @@
 package com.warehouse.warehousemanagement.service;
 
-import com.warehouse.warehousemanagement.entity.Zone;
+import com.warehouse.warehousemanagement.dto.ZoneRequest;
+import com.warehouse.warehousemanagement.dto.ZoneResponse;
 
 import java.util.List;
 
 public interface ZoneService {
 
-    Zone createZone(Zone newZone);
+    ZoneResponse createZone(ZoneRequest newZone);
 
-    List<Zone> getAllZones();
+    List<ZoneResponse> getAllZones();
 
-    Zone updateZone(Long id, Zone updatedZoneData);
+    ZoneResponse updateZone(Long id, ZoneRequest updatedZoneData);
 
-    Zone getZoneById(Long id);
+    ZoneResponse getZoneById(Long id);
 
     void deleteZone(Long id);
 }

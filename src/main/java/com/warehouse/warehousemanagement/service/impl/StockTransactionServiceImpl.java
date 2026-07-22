@@ -1,5 +1,8 @@
 package com.warehouse.warehousemanagement.service.impl;
 
+import com.warehouse.warehousemanagement.dto.StockTransactionMapper;
+import com.warehouse.warehousemanagement.dto.StockTransactionRequest;
+import com.warehouse.warehousemanagement.dto.StockTransactionResponse;
 import com.warehouse.warehousemanagement.entity.Product;
 import com.warehouse.warehousemanagement.entity.Stock;
 import com.warehouse.warehousemanagement.entity.StockTransaction;
@@ -26,12 +29,13 @@ public class StockTransactionServiceImpl implements StockTransactionService {
     private final WarehouseRepo warehouseRepo;
     private final StockTransactionRepo stockTransactionRepo;
     private final StockRepo stockRepo;
+    private final StockTransactionMapper stockTransactionMapper;
 
     @Override
     @Transactional
-    public StockTransaction addTransaction(StockTransaction newTransaction) {
-        Long productId = newTransaction.getProduct().getId();
-        Long warehouseId = newTransaction.getWarehouse().getId();
+    public StockTransactionResponse addTransaction(StockTransactionRequest newTransaction) {
+        Long productId = newTransaction.getProductId();
+        Long warehouseId = newTransaction.getWarehouseId();
         Long destinationWarehouseId = newTransaction.getDestinationWarehouseId();
         Product getProducts = productRepo.findById(productId).orElseThrow(() -> new ResourceNotFoundException("Product not found"));
         Warehouse getWarehouse = warehouseRepo.findById(warehouseId).orElseThrow(() -> new ResourceNotFoundException("Warehouse not found"));
@@ -63,22 +67,23 @@ public class StockTransactionServiceImpl implements StockTransactionService {
                 stockRepo.save(getStockFromWarehouse);
             } else throw new InvalidOperationException("Stock Quantity is less");
         } else throw new InvalidOperationException("Stock Quantity is less");
-        stockTransactionRepo.save(newTransaction);
-        return newTransaction;
+        StockTransaction createNewTransaction = stockTransactionMapper.toEntity(newTransaction);
+
+        return stockTransactionMapper.toResponse(stockTransactionRepo.save( createNewTransaction));
     }
 
     @Override
-    public List<StockTransaction> getAllTransaction() {
-        return stockTransactionRepo.findAll();
+    public List<StockTransactionResponse> getAllTransaction() {
+        return stockTransactionMapper.toResponseList(stockTransactionRepo.findAll());
     }
 
     @Override
-    public List<StockTransaction> getTransactionsByProductId(Long productId) {
-        return stockTransactionRepo.findByProductId(productId);
+    public List<StockTransactionResponse> getTransactionsByProductId(Long productId) {
+        return stockTransactionMapper.toResponseList(stockTransactionRepo.findByProductId(productId));
     }
 
     @Override
-    public List<StockTransaction> getTransactionByWarehouseId(Long warehouseId) {
-        return stockTransactionRepo.findByWarehouseId(warehouseId);
+    public List<StockTransactionResponse> getTransactionByWarehouseId(Long warehouseId) {
+        return stockTransactionMapper.toResponseList(stockTransactionRepo.findByWarehouseId(warehouseId));
     }
 }

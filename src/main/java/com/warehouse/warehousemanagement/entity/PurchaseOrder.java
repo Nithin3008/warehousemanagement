@@ -1,6 +1,5 @@
 package com.warehouse.warehousemanagement.entity;
 
-import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.warehouse.warehousemanagement.enums.PurchaseOrderStatus;
 import jakarta.persistence.*;
 import lombok.*;

@@ -1,8 +1,11 @@
 package com.warehouse.warehousemanagement.controller;
 
+import com.warehouse.warehousemanagement.dto.WarehouseRequest;
+import com.warehouse.warehousemanagement.dto.WarehouseResponse;
 import com.warehouse.warehousemanagement.entity.Warehouse;
 import com.warehouse.warehousemanagement.service.WarehouseService;
 import com.warehouse.warehousemanagement.service.impl.WarehouseServiceImpl;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -18,26 +21,26 @@ public class WarehouseController {
     private final WarehouseServiceImpl warehouseServiceImpl;
 
     @GetMapping
-    public ResponseEntity<List<Warehouse>> getAllWarehouses(){
-        List<Warehouse>allWarehouses = warehouseServiceImpl.getWarehouses();
+    public ResponseEntity<List<WarehouseResponse>> getAllWarehouses(){
+        List<WarehouseResponse>allWarehouses = warehouseServiceImpl.getWarehouses();
         return ResponseEntity.ok(allWarehouses);
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Warehouse> getWarehouseById(@PathVariable Long id){
-        Warehouse getWarehouse =warehouseServiceImpl.getWarehouseById(id);
+    public ResponseEntity<WarehouseResponse> getWarehouseById(@PathVariable Long id){
+        WarehouseResponse getWarehouse =warehouseServiceImpl.getWarehouseById(id);
         return ResponseEntity.ok(getWarehouse);
     }
 
     @PostMapping
-    public ResponseEntity<Warehouse> createNewWarehouse(@RequestBody Warehouse newWarehouse){
-        Warehouse newWarehouseCreate = warehouseServiceImpl.createWarehouse(newWarehouse);
+    public ResponseEntity<WarehouseResponse> createNewWarehouse(@Valid @RequestBody WarehouseRequest newWarehouse){
+        WarehouseResponse newWarehouseCreate = warehouseServiceImpl.createWarehouse(newWarehouse);
         return ResponseEntity.status(HttpStatus.CREATED).body(newWarehouseCreate);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Warehouse> updateWarehouse(@PathVariable Long id, @RequestBody Warehouse warehouse){
-        Warehouse updatedWarehouse= warehouseServiceImpl.updateWarehouse(id, warehouse);
+    public ResponseEntity<WarehouseResponse> updateWarehouse(@PathVariable Long id, @Valid @RequestBody WarehouseRequest warehouse){
+        WarehouseResponse updatedWarehouse= warehouseServiceImpl.updateWarehouse(id, warehouse);
         return ResponseEntity.ok(updatedWarehouse);
     }
 

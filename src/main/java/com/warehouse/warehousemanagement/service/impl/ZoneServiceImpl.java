@@ -1,5 +1,8 @@
 package com.warehouse.warehousemanagement.service.impl;
 
+import com.warehouse.warehousemanagement.dto.ZoneMapper;
+import com.warehouse.warehousemanagement.dto.ZoneRequest;
+import com.warehouse.warehousemanagement.dto.ZoneResponse;
 import com.warehouse.warehousemanagement.entity.Warehouse;
 import com.warehouse.warehousemanagement.entity.Zone;
 import com.warehouse.warehousemanagement.exception.DuplicateResourceException;
@@ -18,31 +21,36 @@ public class ZoneServiceImpl implements ZoneService {
 
     private final ZoneRepo zoneRepo;
     private final WarehouseRepo warehouseRepo;
+    private final ZoneMapper zoneMapper;
+
     @Override
-    public Zone createZone(Zone newZone) {
+    public ZoneResponse createZone( ZoneRequest newZone) {
         if(zoneRepo.findByName(newZone.getName()).isPresent())
             throw new DuplicateResourceException("Zone Exists");
 
-        Warehouse checkWarehouse =  warehouseRepo.findById(newZone.getWarehouse().getId()).orElseThrow(()->new ResourceNotFoundException("No Warehouse"));
-        newZone.setWarehouse(checkWarehouse);
-        return zoneRepo.save(newZone);
+        Warehouse checkWarehouse =  warehouseRepo.findById(newZone.getWarehouseId()).orElseThrow(()->new ResourceNotFoundException("No Warehouse"));
+        Zone newZoneCreate = Zone.builder()
+                .name(newZone.getName())
+                .warehouse(checkWarehouse)
+                .build();
+        return zoneMapper.toResponse(zoneRepo.save(newZoneCreate)) ;
     }
 
     @Override
-    public List<Zone> getAllZones() {
-        return zoneRepo.findAll();
+    public List<ZoneResponse> getAllZones() {
+        return zoneMapper.toResponseList(zoneRepo.findAll());
     }
 
     @Override
-    public Zone updateZone(Long id, Zone updatedZoneData) {
+    public ZoneResponse updateZone(Long id,  ZoneRequest updatedZoneData) {
         Zone updateZone = zoneRepo.findById(id).orElseThrow(()->new ResourceNotFoundException("Zone doesn't exist"));
         updateZone.setName(updatedZoneData.getName());
-        return zoneRepo.save(updateZone);
+        return zoneMapper.toResponse(zoneRepo.save(updateZone));
     }
 
     @Override
-    public Zone getZoneById(Long id) {
-        return zoneRepo.findById(id).orElseThrow(()->new ResourceNotFoundException("Zone doesn't exist"));
+    public ZoneResponse getZoneById(Long id) {
+        return zoneMapper.toResponse(zoneRepo.findById(id).orElseThrow(()->new ResourceNotFoundException("Zone doesn't exist")));
     }
 
     @Override

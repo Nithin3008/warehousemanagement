@@ -1,7 +1,10 @@
 package com.warehouse.warehousemanagement.controller;
 
+import com.warehouse.warehousemanagement.dto.StockRequest;
+import com.warehouse.warehousemanagement.dto.StockResponse;
 import com.warehouse.warehousemanagement.entity.Stock;
 import com.warehouse.warehousemanagement.service.impl.StockServiceImpl;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -16,40 +19,40 @@ public class StockController {
     private final StockServiceImpl stockService;
 
     @GetMapping
-    public ResponseEntity<List<Stock>>getAllStock(){
-        List<Stock> stocks=stockService.getAllStocks();
+    public ResponseEntity<List<StockResponse>>getAllStock(){
+        List<StockResponse> stocks=stockService.getAllStocks();
         return ResponseEntity.ok(stocks);
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Stock>getStockById(@PathVariable Long id){
-        Stock getStock=stockService.getStockById(id);
+    public ResponseEntity<StockResponse>getStockById(@PathVariable Long id){
+        StockResponse getStock=stockService.getStockById(id);
         return ResponseEntity.ok(getStock);
     }
 
     @GetMapping("/product/{productId}")
-    public ResponseEntity<List<Stock>>getStockByProductId(@PathVariable Long producId){
-        List<Stock>productStocks= stockService.getStockByProductId(producId);
+    public ResponseEntity<List<StockResponse>>getStockByProductId(@PathVariable Long producId){
+        List<StockResponse>productStocks= stockService.getStockByProductId(producId);
         return ResponseEntity.ok(productStocks);
     }
 
     @GetMapping("/warehouse/{warehouseId}")
-    public ResponseEntity<List<Stock>> getStockWarehouseId(@PathVariable Long warehouseId){
-        List<Stock>warehouseStocks= stockService.getStockByProductId(warehouseId);
+    public ResponseEntity<List<StockResponse>> getStockWarehouseId(@PathVariable Long warehouseId){
+        List<StockResponse>warehouseStocks= stockService.getStockByProductId(warehouseId);
         return ResponseEntity.ok(warehouseStocks);
     }
 
     @PostMapping
-    public ResponseEntity<Stock> createStock(@RequestBody Stock newStock) {
-        Stock createdStock = stockService.createNewStock(newStock);
+    public ResponseEntity<StockResponse> createStock(@Valid  @RequestBody StockRequest newStock) {
+        StockResponse createdStock = stockService.createNewStock(newStock);
         return ResponseEntity
                 .status(HttpStatus.CREATED)
                 .body(createdStock);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Stock>updateExistingStock(@PathVariable Long id, @RequestBody Stock updateStock){
-        Stock updatedStock = stockService.updateStock(id,updateStock);
+    public ResponseEntity<StockResponse>updateExistingStock(@PathVariable Long id, @Valid @RequestBody StockRequest updateStock){
+        StockResponse updatedStock = stockService.updateStock(id,updateStock);
         return ResponseEntity.ok(updatedStock);
     }
 

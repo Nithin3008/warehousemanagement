@@ -1,5 +1,8 @@
 package com.warehouse.warehousemanagement.service.impl;
 
+import com.warehouse.warehousemanagement.dto.SupplierMapper;
+import com.warehouse.warehousemanagement.dto.SupplierRequest;
+import com.warehouse.warehousemanagement.dto.SupplierResponse;
 import com.warehouse.warehousemanagement.entity.Supplier;
 import com.warehouse.warehousemanagement.exception.DuplicateResourceException;
 import com.warehouse.warehousemanagement.exception.ResourceNotFoundException;
@@ -15,30 +18,33 @@ import java.util.List;
 public class SupplierServiceImpl implements SupplierService {
 
     private final SupplierRepo supplierRepo;
+    private final SupplierMapper supplierMapper;
+
     @Override
-    public Supplier createSupplier(Supplier supplier) {
+    public SupplierResponse createSupplier(SupplierRequest supplier) {
         if(supplierRepo.existsByEmail(supplier.getEmail()))
             throw new DuplicateResourceException("Supplier Already Exist");
-        return supplierRepo.save(supplier);
+        Supplier newSupplier = supplierMapper.toEntity(supplier);
+        return supplierMapper.toResponse( supplierRepo.save(newSupplier));
     }
 
     @Override
-    public List<Supplier> getSupplier() {
-        return supplierRepo.findAll();
+    public List<SupplierResponse> getSupplier() {
+        return supplierMapper.toResponseList(supplierRepo.findAll());
     }
 
     @Override
-    public Supplier getSupplierById(Long id) {
-        return supplierRepo.findById(id).orElseThrow(()->new ResourceNotFoundException("No Supplier with id not found"));
+    public SupplierResponse getSupplierById(Long id) {
+        return supplierMapper.toResponse(supplierRepo.findById(id).orElseThrow(()->new ResourceNotFoundException("No Supplier with id not found")));
     }
 
     @Override
-    public Supplier updateSupplier(Long id, Supplier supplierData) {
+    public SupplierResponse updateSupplier(Long id, SupplierRequest supplierData) {
        Supplier checkSupplier =  supplierRepo.findById(id).orElseThrow(()->new ResourceNotFoundException("No Supplier with id not found"));
        checkSupplier.setName(supplierData.getName());
        checkSupplier.setPhone(supplierData.getPhone());
        checkSupplier.setAddress(supplierData.getAddress());
-       return supplierRepo.save(checkSupplier);
+       return supplierMapper.toResponse(supplierRepo.save(checkSupplier));
     }
 
     @Override

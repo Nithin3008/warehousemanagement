@@ -1,17 +1,19 @@
 package com.warehouse.warehousemanagement.service;
 
+import com.warehouse.warehousemanagement.dto.SupplierRequest;
+import com.warehouse.warehousemanagement.dto.SupplierResponse;
 import com.warehouse.warehousemanagement.entity.Supplier;
 
 import java.util.List;
 
 public interface SupplierService {
-    Supplier createSupplier(Supplier supplier);
+    SupplierResponse createSupplier(SupplierRequest supplier);
 
-    List<Supplier> getSupplier();
+    List<SupplierResponse> getSupplier();
 
-    Supplier getSupplierById(Long id);
+    SupplierResponse getSupplierById(Long id);
 
-    Supplier updateSupplier(Long id,  Supplier supplierData);
+    SupplierResponse updateSupplier(Long id,  SupplierRequest supplierData);
 
     void deleteSupplier(Long id);
 

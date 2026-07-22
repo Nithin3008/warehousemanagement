@@ -1,15 +1,16 @@
 package com.warehouse.warehousemanagement.service;
 
-import com.warehouse.warehousemanagement.entity.StockTransaction;
+import com.warehouse.warehousemanagement.dto.StockTransactionRequest;
+import com.warehouse.warehousemanagement.dto.StockTransactionResponse;
 
 import java.util.List;
 
 public interface StockTransactionService {
-    StockTransaction addTransaction(StockTransaction newTransaction);
+    StockTransactionResponse addTransaction(StockTransactionRequest newTransaction);
 
-    List<StockTransaction> getAllTransaction();
+    List<StockTransactionResponse> getAllTransaction();
 
-    List<StockTransaction> getTransactionsByProductId(Long productId);
+    List<StockTransactionResponse> getTransactionsByProductId(Long productId);
 
-    List<StockTransaction> getTransactionByWarehouseId(Long warehouseId);
+    List<StockTransactionResponse> getTransactionByWarehouseId(Long warehouseId);
 }

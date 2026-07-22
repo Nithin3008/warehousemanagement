@@ -1,7 +1,11 @@
 package com.warehouse.warehousemanagement.controller;
 
+import com.warehouse.warehousemanagement.dto.CategoryMapper;
+import com.warehouse.warehousemanagement.dto.CategoryRequest;
+import com.warehouse.warehousemanagement.dto.CategoryResponse;
 import com.warehouse.warehousemanagement.entity.Category;
 import com.warehouse.warehousemanagement.service.impl.CategoryServiceImpl;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -16,26 +20,26 @@ public class CategoryController {
     private final CategoryServiceImpl categoryService;
 
     @PostMapping
-    public ResponseEntity<Category> createCategory(@RequestBody  Category newCategory){
-        Category createdCategory= categoryService.createCategory(newCategory);
+    public ResponseEntity<CategoryResponse> createCategory(@Valid @RequestBody  CategoryRequest newCategory){
+        CategoryResponse createdCategory= categoryService.createCategory(newCategory);
         return ResponseEntity.status(HttpStatus.CREATED).body(createdCategory);
     }
 
     @GetMapping
-    public ResponseEntity<List<Category>> getAllCategory() {
-         List<Category> allCategories = categoryService.getAllCategories();
+    public ResponseEntity<List<CategoryResponse>> getAllCategory() {
+         List<CategoryResponse> allCategories = categoryService.getAllCategories();
          return ResponseEntity.ok(allCategories);
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Category> getCategoryById(@PathVariable Long id) {
-        Category getCategory = categoryService.getCategoryById(id);
+    public ResponseEntity<CategoryResponse> getCategoryById(@PathVariable Long id) {
+        CategoryResponse getCategory = categoryService.getCategoryById(id);
         return ResponseEntity.ok(getCategory);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Category> updateCategory (@PathVariable Long id, @RequestBody Category updateCategory) {
-        Category updatedCategory = categoryService.updateCategory(id,updateCategory);
+    public ResponseEntity<CategoryResponse> updateCategory (@PathVariable Long id,@Valid @RequestBody CategoryRequest updateCategory) {
+        CategoryResponse updatedCategory = categoryService.updateCategory(id,updateCategory);
         return ResponseEntity.ok(updatedCategory);
     }
 

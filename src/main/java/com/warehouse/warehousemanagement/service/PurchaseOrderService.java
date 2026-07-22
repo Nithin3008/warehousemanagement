@@ -1,23 +1,24 @@
 package com.warehouse.warehousemanagement.service;
 
-import com.warehouse.warehousemanagement.entity.PurchaseOrder;
+import com.warehouse.warehousemanagement.dto.PurchaseOrderRequest;
+import com.warehouse.warehousemanagement.dto.PurchaseOrderResponse;
 
 import java.util.List;
 
 public interface PurchaseOrderService {
-    PurchaseOrder createPurchaseOrder(PurchaseOrder purchaseOrder);
+    PurchaseOrderResponse createPurchaseOrder(PurchaseOrderRequest purchaseOrder);
 
-    List<PurchaseOrder> getAllPurchaseOrders();
+    List<PurchaseOrderResponse> getAllPurchaseOrders();
 
-    PurchaseOrder getPurchaseOrderById(Long id);
+    PurchaseOrderResponse getPurchaseOrderById(Long id);
 
-    List<PurchaseOrder> getPurchaseOrdersByProduct(Long productId);
+    List<PurchaseOrderResponse> getPurchaseOrdersByProduct(Long productId);
 
-    List<PurchaseOrder> getPurchaseOrdersBySupplier(Long supplierId);
+    List<PurchaseOrderResponse> getPurchaseOrdersBySupplier(Long supplierId);
 
-    List<PurchaseOrder> getPurchaseOrdersByUser(Long userId);
+    List<PurchaseOrderResponse> getPurchaseOrdersByUser(Long userId);
 
-    PurchaseOrder updatePurchaseOrder(Long id, PurchaseOrder purchaseOrder);
+    PurchaseOrderResponse updatePurchaseOrder(Long id, PurchaseOrderRequest purchaseOrder);
 
     void deletePurchaseOrder(Long id);
 }

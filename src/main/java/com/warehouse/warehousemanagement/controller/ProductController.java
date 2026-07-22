@@ -1,7 +1,10 @@
 package com.warehouse.warehousemanagement.controller;
 
+import com.warehouse.warehousemanagement.dto.ProductRequest;
+import com.warehouse.warehousemanagement.dto.ProductResponse;
 import com.warehouse.warehousemanagement.entity.Product;
 import com.warehouse.warehousemanagement.service.impl.ProductServiceImpl;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -17,32 +20,32 @@ public class ProductController {
     private final ProductServiceImpl productServiceImpl;
 
     @GetMapping
-    public ResponseEntity<List<Product>>getAllProducts(){
-        List<Product> allProducts = productServiceImpl.getAllProducts();
+    public ResponseEntity<List<ProductResponse>>getAllProducts(){
+        List<ProductResponse> allProducts = productServiceImpl.getAllProducts();
         return ResponseEntity.ok(allProducts);
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Product> getProductById(@PathVariable Long id) {
-        Product getProduct = productServiceImpl.getProductById(id);
+    public ResponseEntity<ProductResponse> getProductById(@PathVariable Long id) {
+        ProductResponse getProduct = productServiceImpl.getProductById(id);
         return ResponseEntity.ok(getProduct);
     }
 
     @GetMapping("/category/{categoryId}")
-    public ResponseEntity<List<Product>>getProductByCategoryId(@PathVariable Long categoryId){
-        List<Product> getProductByCategory= productServiceImpl.getProductByCategory(categoryId);
+    public ResponseEntity<List<ProductResponse>>getProductByCategoryId(@PathVariable Long categoryId){
+        List<ProductResponse> getProductByCategory= productServiceImpl.getProductByCategory(categoryId);
         return ResponseEntity.ok(getProductByCategory);
     }
 
     @PostMapping
-    public ResponseEntity<Product>createNewProduct(@RequestBody Product newProduct){
-        Product getNewProduct =productServiceImpl.createProduct(newProduct);
+    public ResponseEntity<ProductResponse>createNewProduct(@Valid  @RequestBody ProductRequest newProduct){
+        ProductResponse getNewProduct =productServiceImpl.createProduct(newProduct);
         return ResponseEntity.status(HttpStatus.CREATED).body(getNewProduct);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Product>updateProduct(@PathVariable  Long id, @RequestBody Product newProduct) {
-        Product updatedProduct = productServiceImpl.updateProduct(id, newProduct);
+    public ResponseEntity<ProductResponse>updateProduct(@PathVariable  Long id,@Valid @RequestBody ProductRequest newProduct) {
+        ProductResponse updatedProduct = productServiceImpl.updateProduct(id, newProduct);
         return ResponseEntity.ok(updatedProduct);
     }
 

@@ -1,8 +1,11 @@
 package com.warehouse.warehousemanagement.controller;
 
+import com.warehouse.warehousemanagement.dto.ZoneRequest;
+import com.warehouse.warehousemanagement.dto.ZoneResponse;
 import com.warehouse.warehousemanagement.entity.Zone;
 import com.warehouse.warehousemanagement.service.ZoneService;
 import com.warehouse.warehousemanagement.service.impl.ZoneServiceImpl;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -18,26 +21,26 @@ public class ZoneController {
     private final ZoneServiceImpl zoneService;
 
     @GetMapping
-    public ResponseEntity<List<Zone>>getAllZones(){
-        List<Zone> allZone = zoneService.getAllZones();
+    public ResponseEntity<List<ZoneResponse>>getAllZones(){
+        List<ZoneResponse> allZone = zoneService.getAllZones();
         return ResponseEntity.ok(allZone);
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Zone>getZoneById(@PathVariable Long id){
-        Zone getZone = zoneService.getZoneById(id);
+    public ResponseEntity<ZoneResponse>getZoneById(@PathVariable Long id){
+        ZoneResponse getZone = zoneService.getZoneById(id);
         return ResponseEntity.ok(getZone);
     }
 
     @PostMapping
-    public ResponseEntity<Zone>createNewZone(@RequestBody Zone newZone){
-        Zone createdZone = zoneService.createZone(newZone);
+    public ResponseEntity<ZoneResponse>createNewZone(@Valid @RequestBody ZoneRequest newZone){
+        ZoneResponse createdZone = zoneService.createZone(newZone);
         return ResponseEntity.status(HttpStatus.CREATED).body(createdZone);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Zone>updateZone(@PathVariable Long id, @RequestBody Zone updateZone){
-        Zone updatedZone = zoneService.updateZone(id,updateZone);
+    public ResponseEntity<ZoneResponse>updateZone(@PathVariable Long id, @Valid  @RequestBody ZoneRequest updateZone){
+        ZoneResponse updatedZone = zoneService.updateZone(id,updateZone);
         return ResponseEntity.ok(updatedZone);
     }
 

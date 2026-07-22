@@ -1,6 +1,8 @@
 package com.warehouse.warehousemanagement.service.impl;
 
-import com.warehouse.warehousemanagement.entity.Product;
+import com.warehouse.warehousemanagement.dto.StockMapper;
+import com.warehouse.warehousemanagement.dto.StockRequest;
+import com.warehouse.warehousemanagement.dto.StockResponse;
 import com.warehouse.warehousemanagement.entity.Stock;
 import com.warehouse.warehousemanagement.exception.DuplicateResourceException;
 import com.warehouse.warehousemanagement.exception.InvalidOperationException;
@@ -24,48 +26,50 @@ public class StockServiceImpl implements StockService {
     private final ProductRepo productRepo;
     private final WarehouseRepo warehouseRepo;
     private final ZoneRepo zoneRepo;
+    private final StockMapper stockMapper;
 
     @Override
-    public Stock createNewStock(Stock newStock) {
-        boolean check =stockRepo.existsByProductIdAndWarehouseIdAndZoneId(newStock.getProduct().getId(), newStock.getWarehouse().getId(),newStock.getZone().getId());
+    public StockResponse createNewStock( StockRequest newStock) {
+        boolean check =stockRepo.existsByProductIdAndWarehouseIdAndZoneId(newStock.getProductId(), newStock.getWarehouseId(),newStock.getZoneId());
         if(check)
             throw new DuplicateResourceException("Stock Exists");
-        return stockRepo.save(newStock);
+        Stock newlyCreatedStock = stockMapper.toEntity(newStock);
+        return stockMapper.toResponse(stockRepo.save(newlyCreatedStock)) ;
     }
 
     @Override
-    public List<Stock> getAllStocks() {
-        return stockRepo.findAll();
+    public List<StockResponse> getAllStocks() {
+        return stockMapper.toResponseList(stockRepo.findAll());
     }
 
     @Override
-    public Stock getStockById(Long id) {
-        return stockRepo.findById(id).orElseThrow(()->  new ResourceNotFoundException("Stock not found"));
+    public StockResponse getStockById(Long id) {
+        return stockMapper.toResponse(stockRepo.findById(id).orElseThrow(()->  new ResourceNotFoundException("Stock not found")));
     }
 
     @Override
-    public List<Stock> getStockByProductId(Long productId) {
+    public List<StockResponse> getStockByProductId(Long productId) {
             List<Stock> productStock = stockRepo.findByProductId(productId);
             if(productStock.isEmpty())
                 throw new ResourceNotFoundException("Porduct out of stock");
-            return productStock;
+            return stockMapper.toResponseList(productStock);
     }
 
     @Override
-    public List<Stock> getStockByWarehouseId(Long warehouseId) {
+    public List<StockResponse> getStockByWarehouseId(Long warehouseId) {
         List<Stock> warehouseStock = stockRepo.findByWarehouseId(warehouseId);
         if(warehouseStock.isEmpty())
             throw new ResourceNotFoundException("Porduct out of stock");
-        return warehouseStock;
+        return stockMapper.toResponseList(warehouseStock);
     }
 
     @Override
-    public Stock updateStock(Long id, Stock updateStock) {
+    public StockResponse updateStock(Long id, StockRequest updateStock) {
         Stock findStock = stockRepo.findById(id).orElseThrow(()->new ResourceNotFoundException("Stock doens't exist"));
         if(updateStock.getQuantity()<0)
             throw new InvalidOperationException("Negative quantity");
         findStock.setQuantity(updateStock.getQuantity());
-        return stockRepo.save(findStock);
+        return stockMapper.toResponse(stockRepo.save(findStock));
     }
 
     @Override

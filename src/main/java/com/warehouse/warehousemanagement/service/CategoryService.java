@@ -1,18 +1,20 @@
 package com.warehouse.warehousemanagement.service;
 
+import com.warehouse.warehousemanagement.dto.CategoryRequest;
+import com.warehouse.warehousemanagement.dto.CategoryResponse;
 import com.warehouse.warehousemanagement.entity.Category;
 
 import java.util.List;
 
 public interface CategoryService {
 
-    Category createCategory(Category category);
+    CategoryResponse createCategory(CategoryRequest category);
 
-    List<Category> getAllCategories();
+    List<CategoryResponse> getAllCategories();
 
-    Category getCategoryById(Long id);
+    CategoryResponse getCategoryById(Long id);
 
-    Category updateCategory(Long id, Category category);
+    CategoryResponse updateCategory(Long id, CategoryRequest category);
 
     void deleteCategory(Long id);
 }

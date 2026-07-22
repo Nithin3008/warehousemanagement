@@ -1,22 +1,23 @@
 package com.warehouse.warehousemanagement.service;
 
-import com.warehouse.warehousemanagement.entity.Stock;
+import com.warehouse.warehousemanagement.dto.StockRequest;
+import com.warehouse.warehousemanagement.dto.StockResponse;
 
 import java.util.List;
 
 public interface StockService {
 
-    Stock createNewStock(Stock newStock);
+    StockResponse createNewStock(StockRequest newStock);
 
-    List<Stock> getAllStocks();
+    List<StockResponse> getAllStocks();
 
-    Stock getStockById(Long id);
+    StockResponse getStockById(Long id);
 
-    List<Stock> getStockByProductId(Long productId);
+    List<StockResponse> getStockByProductId(Long productId);
 
-    List<Stock>getStockByWarehouseId(Long warehouseId);
+    List<StockResponse>getStockByWarehouseId(Long warehouseId);
 
-    Stock updateStock(Long id, Stock updateStock);
+    StockResponse updateStock(Long id, StockRequest updateStock);
 
     void deleteStock(Long id);
 }

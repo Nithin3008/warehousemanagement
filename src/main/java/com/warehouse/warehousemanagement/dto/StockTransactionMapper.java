@@ -12,7 +12,7 @@ public interface StockTransactionMapper {
 
     StockTransaction toEntity(StockTransactionRequest request);
 
-    @Mapping(source = "prodcut.name" , target = "productName")
+    @Mapping(source = "product.name" , target = "productName")
     @Mapping(source = "warehouse.name", target = "warehouseName")
     StockTransactionResponse toResponse (StockTransaction entity);
 

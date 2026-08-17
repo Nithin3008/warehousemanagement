@@ -4,6 +4,7 @@ import com.warehouse.warehousemanagement.enums.UserRoles;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
+import org.jspecify.annotations.Nullable;
 
 import java.time.LocalDateTime;
 
@@ -23,11 +24,14 @@ public class User {
     @Column(nullable = false)
     private String name;
 
+    @Column(nullable = false,unique = true)
     private String email;
 
+    @Column(nullable = false)
     private String password;
 
     @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
     private UserRoles roles;
 
     @CreationTimestamp

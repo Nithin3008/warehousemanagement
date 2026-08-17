@@ -25,13 +25,13 @@ public class StockTransactionController {
         return ResponseEntity.ok(getAllTransactions);
     }
 
-    @GetMapping("/product/${productId}")
+    @GetMapping("/product/{productId}")
     public ResponseEntity<List<StockTransactionResponse>>getAllTransactionsByProductId(@PathVariable Long productId){
         List<StockTransactionResponse> getProductTransactions = stockTransactionService.getTransactionsByProductId(productId);
         return ResponseEntity.ok(getProductTransactions);
     }
 
-    @GetMapping("/warehouse/${warehouseId}")
+    @GetMapping("/warehouse/{warehouseId}")
     public ResponseEntity<List<StockTransactionResponse>>getAllTransactionsByWarehouseId(@PathVariable Long warehouseId){
         List<StockTransactionResponse> getWarehouseTransactions = stockTransactionService. getTransactionByWarehouseId(warehouseId);
         return ResponseEntity.ok( getWarehouseTransactions);
